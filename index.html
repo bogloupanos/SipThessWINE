@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SipThess | Premium Wine Experiences</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b0b10;
+      --card:#151522;
+      --text:#ffffff;
+      --muted:#b5b5c2;
+      --primary:#c77dff;
+      --accent:#ff9f1c;
+      --line:#232336;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:Inter,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    header{
+      position:fixed;
+      top:0;
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 40px;
+      background:rgba(11,11,16,0.75);
+      backdrop-filter: blur(12px);
+      border-bottom:1px solid var(--line);
+      z-index:1000;
+    }
+
+    header h1{color:var(--primary);margin:0}
+
+    nav a{
+      color:var(--muted);
+      margin-left:18px;
+      text-decoration:none;
+    }
+
+    nav a:hover{color:white}
+
+    .hero{
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      background:radial-gradient(circle at top,#2a0a3d,#0b0b10);
+      padding:20px;
+    }
+
+    .hero h2{font-size:72px;margin:0}
+    .hero p{color:var(--muted);font-size:18px;margin-top:10px}
+
+    .btn{
+      margin-top:25px;
+      padding:14px 32px;
+      border:none;
+      border-radius:30px;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      color:white;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    section{
+      padding:110px 20px;
+      max-width:1100px;
+      margin:auto;
+    }
+
+    .title{
+      text-align:center;
+      font-size:36px;
+      margin-bottom:50px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      padding:24px;
+      border-radius:18px;
+    }
+
+    .chat{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:20px;
+      overflow:hidden;
+    }
+
+    .log{
+      height:360px;
+      overflow-y:auto;
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .msg{
+      padding:12px 14px;
+      border-radius:14px;
+      max-width:80%;
+      font-size:14px;
+    }
+
+    .user{background:linear-gradient(135deg,var(--accent),#ff6b6b);align-self:flex-end}
+    .ai{background:#1b1b2a;border:1px solid #2a2a3d;align-self:flex-start}
+
+    .input{
+      display:flex;
+      border-top:1px solid var(--line);
+      background:#111;
+      padding:12px;
+      gap:10px;
+    }
+
+    input{
+      flex:1;
+      padding:12px;
+      border-radius:12px;
+      border:1px solid #333;
+      background:#0f0f18;
+      color:white;
+    }
+
+    footer{
+      text-align:center;
+      padding:50px;
+      color:var(--muted);
+      border-top:1px solid var(--line);
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>SipThess</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Experiences</a>
+    <a href="#contact">Contact</a>
+    <a href="#ai">AI Sommelier</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Wine. Experience. Emotion.</h2>
+  <p>Premium wine experiences in Thessaloniki</p>
+  <button class="btn">Book Experience</button>
+</section>
+
+<section id="about">
+  <div class="title">About</div>
+  <p style="text-align:center;color:#b5b5c2;max-width:700px;margin:auto">
+    SipThess δημιουργεί premium wine experiences με στόχο να μετατρέψει το κρασί σε εμπειρία.
+  </p>
+</section>
+
+<section id="projects">
+  <div class="title">Experiences</div>
+  <div class="grid">
+    <div class="card">Blind Tasting</div>
+    <div class="card">Food Pairing</div>
+    <div class="card">Private Events</div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="title">Contact</div>
+  <div class="grid">
+    <div class="card">
+      <input placeholder="Name">
+      <input placeholder="Email">
+      <input placeholder="Message">
+      <button class="btn" style="width:100%">Send</button>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="title">AI Sommelier</div>
+
+  <div class="chat">
+    <div id="log" class="log"></div>
+
+    <div class="input">
+      <input id="inp" placeholder="Ask about wine...">
+      <button class="btn" onclick="send()">Send</button>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 SipThess</footer>
+
+<script>
+const log=document.getElementById('log');
+
+function add(text,type){
+  const d=document.createElement('div');
+  d.className='msg '+type;
+  d.innerText=text;
+  log.appendChild(d);
+  log.scrollTop=log.scrollHeight;
+}
+
+function ai(q){
+  q=q.toLowerCase();
+
+  if(q.includes("κρέας")) return "Cabernet Sauvignon ή Syrah";
+  if(q.includes("ψάρι")) return "Assyrtiko ή Sauvignon Blanc";
+  if(q.includes("τυρί")) return "Pinot Noir ή Riesling";
+  if(q.includes("γλυ")) return "Moscato ή Vinsanto";
+
+  return "Πες μου φαγητό ή γεύση 🍷";
+}
+
+function send(){
+  const i=document.getElementById('inp');
+  const v=i.value.trim();
+  if(!v) return;
+
+  add(v,'user');
+  add(ai(v),'ai');
+  i.value='';
+}
+</script>
+
+</body>
+</html>
